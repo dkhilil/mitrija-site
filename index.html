@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dmitry Khilil: AI you can own and check</title>
+  <meta name="description" content="Senior AI architect and engineer in Riga. LLM gateways, search with cited answers and AI agents whose limits are set by code. Java, Go, Python.">
+  <link rel="canonical" href="https://mitrija.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dmitry Khilil: AI you can own and check">
+  <meta property="og:description" content="Senior AI architect and engineer in Riga. LLM gateways, search with cited answers and AI agents whose limits are set by code. Java, Go, Python.">
+  <meta property="og:url" content="https://mitrija.dev/">
+  <meta property="og:image" content="https://mitrija.dev/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="name" href="/">Dmitry Khilil</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="https://github.com/dkhilil">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap intro">
+      <h1>I build AI you can own and check</h1>
+      <p>Your models, keys and data can stay on your own servers. The model judges, code sets the limits and does the work, a person approves. And I measure how often it is right.</p>
+      <a class="button" href="https://www.upwork.com/freelancers/~01916108cf325e058f">Hire me on Upwork</a>
+    </section>
+
+    <section class="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <h2 id="run-title">One security fix, and who did what</h2>
+        <p class="note">A real run of my CVE Checker on a demo server. The model never gets a shell.</p>
+        <ol class="steps">
+          <li class="step code"><b>Code</b>Finds 60 known vulnerabilities in the server’s OpenSSL.</li>
+          <li class="step model"><b>Model</b>Sees that nginx and SSH have it loaded. Rates it “affected, high” and writes a fix plan.</li>
+          <li class="step code"><b>Code</b>Checks the plan, builds the commands itself and simulates the upgrade.</li>
+          <li class="step person"><b>Person</b>Reads the exact commands and types the server’s name to confirm.</li>
+          <li class="step code"><b>Code</b>Upgrades, restarts the services and scans again: 4 left, none with a fix yet.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap work" id="work">
+      <h2>Work, with the results I measured</h2>
+
+      <article class="project">
+        <div>
+          <h3>CVE Checker: which vulnerabilities matter?</h3>
+          <p>Scanners list hundreds of known vulnerabilities per server. This working prototype looks at what each server really runs, gives every verdict with its evidence, and applies safe fixes after you confirm.</p>
+          <p class="result">19 of 20 verdicts right, no real risk dismissed</p>
+          <p class="measured">Claude Sonnet 5.5 on 20 simulated cases with real CVEs. The answers were written down before any model saw them.</p>
+          <p class="links"><a href="/cve-checker/">How it works</a><a href="https://github.com/dkhilil/cve-checker">Source code</a></p>
+          <p class="stack">Java, Spring Boot, Spring AI, PostgreSQL</p>
+        </div>
+        <figure>
+          <img src="/images/cve-packages.webp" width="1400" height="839" alt="List of vulnerable packages on a demo server, each with an AI verdict and priority">
+          <figcaption>A demo server: every vulnerable package with its verdict and what uses it.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Search and chat for a national library</h3>
+          <p>An on-premises AI platform. A gateway, built on the open-source Bifrost, gives applications access to self-hosted models with single sign-on, quotas per organisation and an audit log. A chat service answers questions over 17.9 million newspaper records, books and uploads, and cites the exact article.</p>
+          <p>I was the architect and developer of the gateway extensions and the chat service.</p>
+          <p class="stack">Go, Python, Qdrant, PostgreSQL, Keycloak</p>
+        </div>
+        <div>
+          <table class="big">
+            <caption>Right record among the first ten results (recall@10)</caption>
+            <thead><tr><th scope="col">Questions</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">All</th><td>0.70</td><td class="now">0.975</td></tr>
+              <tr><th scope="row">Pre-war Latvian spelling</th><td>0.29</td><td class="now">0.96</td></tr>
+            </tbody>
+          </table>
+          <p class="measured">79 held-out questions, before and after hybrid search with re-ranking. A search over 5 million passages takes 55–90 ms.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Procedures that AI agents can’t skip</h3>
+          <p>An engine for executable procedures, with two examples: fixing Odoo tickets and drafting motor claims for a simulated insurer. I wrote the engine and both examples on the existing agent platform of Lailio, the company where I am CTO.</p>
+          <dl class="roles">
+            <dt class="m">Model</dt><dd>reads the ticket or claim and proposes</dd>
+            <dt>Code</dt><dd>owns every gate and recalculates the amounts</dd>
+            <dt class="p">Person</dt><dd>gets a draft and decides</dd>
+          </dl>
+          <p class="result">9 of 9 unattended Odoo tickets correct, for <span style="white-space:nowrap">$0.03–0.06</span> each</p>
+          <p class="measured">The claims example passed 51 of 51 test runs, with Claude and with the open model Qwen alone.</p>
+          <p class="stack">Java, Spring Boot, Spring AI, PostgreSQL, Odoo</p>
+        </div>
+        <figure>
+          <img src="/images/sop-claim.webp" width="750" height="555" loading="lazy" alt="Trace of a motor claim: twelve steps ending in a draft payment waiting for a handler">
+          <figcaption>A simulated motor claim: 12 traced steps, ending in a draft payment for a handler.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>LinkVault: a web archive you can ask</h3>
+          <p>A bookmark manager that keeps its own copy of every saved page and answers questions from them, with citations. It is my fork of the open-source Linkwarden, with the back end rewritten in Go. It runs on my home server.</p>
+          <p class="result">Right page first for 84 of 100 questions, up from 44</p>
+          <p class="measured">Before and after adding a reranker. A model wrote the questions from the saved pages, so they are easier than real ones.</p>
+          <p class="links"><a href="https://github.com/dkhilil/linkvault">Source code</a></p>
+          <p class="stack">Go, PostgreSQL with pgvector, React</p>
+        </div>
+        <figure>
+          <img src="/images/linkvault-chat.webp" width="1400" height="1140" loading="lazy" alt="Chat answer about improving retrieval, with numbered citations to saved pages">
+          <figcaption>An answer built from 24 saved pages. The small numbers lead to the sources.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>A morning brief from a full inbox</h3>
+          <p>A demo for a fictional construction company: 24 e-mails become tasks with source quotes, reply drafts and a checked morning brief.</p>
+          <dl class="roles">
+            <dt class="m">Model</dt><dd>sorts, extracts and drafts</dd>
+            <dt>Code</dt><dd>owns prices, dates, duplicates and permissions</dd>
+            <dt class="p">Person</dt><dd>approves every reply</dd>
+          </dl>
+          <p class="result">Both prompt injections caught, no unauthorised action</p>
+          <p class="measured">All 24 e-mails sorted correctly, about $0.30 per run. Synthetic data.</p>
+          <p class="links"><a href="https://aios.mitrich.dev/">Open the live demo</a></p>
+          <p class="stack">Python, FastAPI, PostgreSQL, Claude</p>
+        </div>
+        <figure>
+          <img src="/images/aios-brief.webp" width="1400" height="868" loading="lazy" alt="Morning brief with urgent items, one decision and links to the source e-mails">
+          <figcaption>The brief: each line links to the e-mail it came from.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <img src="/images/dmitry-khilil.webp" width="560" height="560" loading="lazy" alt="Dmitry Khilil">
+        <div>
+          <h2>Forty years in software, and I still write the critical code</h2>
+          <p>I’m a software architect and engineer in Riga, and CTO of Lailio Solutions. Before AI, I built internet trading front ends used at around thirty banks and a federal treasury system with 367,000 workplaces, and led a facilities-management platform for 13 years.</p>
+          <h3>What I can help with</h3>
+          <ul>
+            <li>Designing or reviewing an LLM platform: gateway, single sign-on, cost control, self-hosted models</li>
+            <li>Search and chat that has to be right: evaluation, hybrid search, re-ranking, cited answers</li>
+            <li>Bringing AI agents into your process without losing control of it</li>
+            <li>Java and Spring Boot architecture, and modernising older systems</li>
+            <li>Odoo modules and integrations</li>
+          </ul>
+          <a class="button" href="https://www.upwork.com/freelancers/~01916108cf325e058f">Hire me on Upwork</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <span>Dmitry Khilil, Riga, Latvia</span>
+    <a href="https://www.upwork.com/freelancers/~01916108cf325e058f">Upwork</a>
+    <a href="https://github.com/dkhilil">GitHub</a>
+  </footer>
+</body>
+</html>
